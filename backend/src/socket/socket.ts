@@ -198,5 +198,13 @@ export function initSocket(server: HttpServer): Server {
     });
   });
 
+  io.engine.on('connection_error', (err) => {
+  console.log('SOCKET CONNECTION ERROR:', {
+    code: err.code,
+    message: err.message,
+    origin: err.req.headers.origin,
+  });
+});
+
   return io;
 }
