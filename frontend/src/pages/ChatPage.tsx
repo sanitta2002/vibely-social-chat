@@ -156,8 +156,9 @@ export function ChatPage() {
     if (!accessToken) return;
 
     const socket = io(SOCKET_URL, {
-      auth: { token: accessToken },
-    });
+  auth: { token: accessToken },
+  transports: ['websocket'],
+});
     socketRef.current = socket;
 
     socket.on(
