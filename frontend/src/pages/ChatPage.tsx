@@ -55,7 +55,7 @@ interface ActiveCallSession {
   token: string;
 }
 
-const SOCKET_URL = import.meta.env.VITE_API_URL;
+const SOCKET_URL = import.meta.env.VITE_SOCKET_URL;
 
 function WibeCallConnector({
   room,
